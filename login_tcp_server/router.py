@@ -18,9 +18,7 @@ import argon2
 
 def route(client, packet):
     packets = {
-        'f82a': login,
-        # Some clients send the login opcode in a different form
-        '15c7': login
+        'f82a': login
     }.get(packet.id, unknown)(**locals())
 
 

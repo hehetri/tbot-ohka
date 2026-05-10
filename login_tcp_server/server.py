@@ -63,8 +63,10 @@ class LoginTCPConnection:
             except Exception as e:
                 message = str(e)
 
-                # Ignore expected disconnect/closed-socket errors to avoid noisy logs
-                if '10038' not in message and 'no longer exists' not in message:
+                # Keep expected disconnect logs concise, but still visible for troubleshooting
+                if '10038' in message or 'no longer exists' in message:
+                    print('[{0}]: Client disconnected {1}:{2}'.format(self.server.name, self.address[0], self.address[1]))
+                else:
                     print(e)
                 break
 
