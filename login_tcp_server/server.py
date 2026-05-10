@@ -61,5 +61,14 @@ class LoginTCPConnection:
                 router.route(self.__dict__, packet)
 
             except Exception as e:
-                print(e)
+                message = str(e)
+
+                # Ignore expected disconnect/closed-socket errors to avoid noisy logs
+                if '10038' not in message and 'no longer exists' not in message:
+                    print(e)
                 break
+
+        try:
+            self.socket.close()
+        except Exception:
+            pass
