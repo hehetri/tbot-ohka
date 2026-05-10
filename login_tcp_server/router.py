@@ -127,5 +127,14 @@ def login(**_args):
 
 
 def unknown(**_args):
-    print("[{0}]: Unknown packet: <0x{1}[len={3}]::{2}>".format(_args['client']['server'].name, _args['packet'].id,
-                                                                _args['packet'].data, len(_args['packet'].data)))
+    print("[{0}]: Unknown packet id 0x{1} (len={2})".format(
+        _args['client']['server'].name,
+        _args['packet'].id,
+        len(_args['packet'].data)
+    ))
+
+    # Unknown packet for login flow: close the socket to avoid reading trailing junk
+    try:
+        _args['client']['socket'].close()
+    except Exception:
+        pass

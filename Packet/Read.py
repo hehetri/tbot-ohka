@@ -82,8 +82,9 @@ class Read:
             self.position = 0
 
         except OSError as e:
-            raise Exception(
-                'Unable to read client packet: The connection which we tried to read data from no longer exists: ', e)
+            # Let callers decide how to handle expected disconnects/closed sockets
+            raise ConnectionError(
+                'Unable to read client packet: The connection which we tried to read data from no longer exists: {0}'.format(e))
 
         except Exception as e:
             raise Exception('Unable to read client packet:', e)
